@@ -1,0 +1,9 @@
+{
+  "name": "Copy of BANANAGRAM",
+  "description": "XOXO",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

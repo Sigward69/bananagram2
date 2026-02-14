@@ -1,0 +1,30 @@
+
+version: '3.8'
+
+services:
+  # Frontend Web Server
+  web:
+    build: .
+    container_name: bananagram_web
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - db
+
+  # Database Service (PostgreSQL)
+  db:
+    image: postgres:15-alpine
+    container_name: bananagram_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secure_banana_password
+      POSTGRES_DB: bananagram_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  pgdata:
